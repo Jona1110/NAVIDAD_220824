@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Atziri ✨</title>
+    <!-- Tipografías elegantes y modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Capa 1 (Detrás de tarjetas): Nieve suave con profundidad -->
+    <canvas id="snow-bg-canvas"></canvas>
+    <!-- Capa 2 (Encima): Estela mágica al tocar y destellos -->
+    <canvas id="sparkle-fg-canvas"></canvas>
+
+    <!-- ================= PANTALLA 1: ESFERA DE NIEVE INTERACTIVA ================= -->
+    <section id="welcome-screen" class="screen active">
+        <div class="ambient-glow"></div>
+        <div class="snowglobe-container">
+            <p class="subtitle-top">25 de Diciembre · Un detalle para ti</p>
+            <h1 class="main-title">Feliz Navidad, <span>Pequitas</span></h1>
+            
+            <div class="snowglobe" id="snowglobe" title="Tócame para agitar">
+                <div class="globe-glass">
+                    <div class="globe-reflection"></div>
+                    <div class="globe-stars">✦ &nbsp;&nbsp; ✧ &nbsp;&nbsp; ✦</div>
+                    <div class="globe-scene">
+                        <div class="moon"></div>
+                        <div class="cabin">🏠</div>
+                        <div class="tree tree-1">🌲</div>
+                        <div class="tree tree-2">🎄</div>
+                        <div class="couple">💑</div>
+                        <div class="snow-floor"></div>
+                    </div>
+                    <div id="globe-particles"></div>
+                </div>
+                <div class="globe-base">
+                    <span>22 · 08 · 2024</span>
+                </div>
+            </div>
+
+            <p class="hint-text" id="globe-hint">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Toca la esfera para agitar la nieve
+            </p>
+            
+            <button id="enter-btn" class="btn-primary hidden">
+                <span>Abrir mi regalo</span>
+                <i class="fa-solid fa-gift"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= PANTALLA 2: EXPERIENCIA POR BLOQUES / PESTAÑAS ================= -->
+    <main id="main-content" class="hidden-content">
+        
+        <!-- Barra de Navegación por Pestañas -->
+        <nav class="tabs-nav glass-card" aria-label="Secciones del regalo">
+            <button class="tab-btn active" data-target="tab-inicio">
+                <i class="fa-solid fa-snowflake"></i>
+                <span>Inicio</span>
+            </button>
+            <button class="tab-btn" data-target="tab-recuerdos">
+                <i class="fa-solid fa-images"></i>
+                <span>Recuerdos</span>
+            </button>
+            <button class="tab-btn" data-target="tab-deseos">
+                <i class="fa-solid fa-tree"></i>
+                <span>Deseos</span>
+            </button>
+            <button class="tab-btn" data-target="tab-vales">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Vales</span>
+            </button>
+            <button class="tab-btn" data-target="tab-carta">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>Carta</span>
+            </button>
+        </nav>
+
+        <!-- CONTENEDOR DE VISTAS -->
+        <div class="views-container">
+
+            <!-- BLOQUE 1: INICIO Y CONTADOR -->
+            <section id="tab-inicio" class="tab-panel active">
+                <div class="hero-section">
+                    <div class="garland-lights">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="badge-navidad">✨ Nuestra Navidad Juntos ✨</span>
+                    
+                    <div class="rotating-verse-box">
+                        <h2 id="rotating-verse" class="verse-text">"Eres mi lugar favorito en todo este mundo..."</h2>
+                    </div>
+                    
+                    <p class="hero-desc">Cada segundo desde aquel 22 de agosto ha valido oro a tu lado. Gracias por ser mi hogar, mi paz y mi mejor regalo esta Navidad.</p>
+                    
+                    <div class="counter-grid glass-card">
+                        <div class="time-box">
+                            <span id="days">000</span>
+                            <label>Días</label>
+                        </div>
+                        <div class="time-box">
+                            <span id="hours">00</span>
+                            <label>Horas</label>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutes">00</span>
+                            <label>Minutos</label>
+                        </div>
+                        <div class="time-box">
+                            <span id="seconds">00</span>
+                            <label>Segundos</label>
+                        </div>
+                    </div>
+
+                    <div class="quick-nav-cards">
+                        <button class="quick-card glass-card" id="open-jar-btn">
+                            <i class="fa-solid fa-jar"></i>
+                            <span>Frasquito de razones</span>
+                        </button>
+                        <button class="quick-card glass-card" onclick="switchTab('tab-deseos')">
+                            <i class="fa-solid fa-star"></i>
+                            <span>Árbol de deseos</span>
+                        </button>
+                        <button class="quick-card glass-card" onclick="switchTab('tab-carta')">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Leer tu carta</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 2: ÁLBUM DE RECUERDOS -->
+            <section id="tab-recuerdos" class="tab-panel">
+                <div class="section-container">
+                    <h3 class="section-title"><i class="fa-solid fa-camera-retro"></i> Instantes Contigo</h3>
+                    <p class="section-sub">Toca cualquier fotografía para acercarte al recuerdo</p>
+                    
+                    <div class="gallery-grid" id="gallery-container"></div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 3: ÁRBOL DE DESEOS (SINCRONIZADO CON GOOGLE SHEETS) -->
+            <section id="tab-deseos" class="tab-panel">
+                <div class="section-container wishes-section">
+                    <h3 class="section-title"><i class="fa-solid fa-tree"></i> Nuestro Árbol de Deseos</h3>
+                    <p class="section-sub">Escriban aquí los deseos o planes que quieren guardar juntos en nuestra nube</p>
+
+                    <div class="tree-stage glass-card">
+                        <div class="sync-status" id="sync-status">
+                            <i class="fa-solid fa-cloud"></i> Sincronizado con nuestro árbol
+                        </div>
+
+                        <div class="tree-star">⭐</div>
+                        <div class="tree-pyramid">
+                            <div class="tree-tier tier-1" id="tree-tier-1"></div>
+                            <div class="tree-tier tier-2" id="tree-tier-2"></div>
+                            <div class="tree-tier tier-3" id="tree-tier-3"></div>
+                        </div>
+                        <div class="tree-trunk"></div>
+
+                        <div class="wish-display" id="wish-display">
+                            <span class="wish-counter" id="wish-counter">0 deseos colgados en el árbol</span>
+                            <p id="wish-text">Aún no hay deseos colgados. ¡Escriban el primero abajo para encender una esfera!</p>
+                        </div>
+
+                        <form class="custom-wish-form" id="custom-wish-form">
+                            <input type="text" id="custom-wish-input" placeholder="Escribe un deseo o plan para cumplir juntos..." maxlength="100" required>
+                            <button type="submit" id="submit-wish-btn" aria-label="Colgar deseo">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+
+                        <ul class="custom-wishes-list" id="custom-wishes-list"></ul>
+
+                        <button type="button" class="btn-reset-wishes hidden" id="reset-wishes-btn">
+                            <i class="fa-solid fa-rotate-left"></i> Limpiar árbol y empezar de cero
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 4: VALES NAVIDEÑOS -->
+            <section id="tab-vales" class="tab-panel">
+                <div class="section-container">
+                    <h3 class="section-title"><i class="fa-solid fa-ticket"></i> Vales Navideños Para Ti</h3>
+                    <p class="section-sub">Elige y canjea el que quieras; quedará guardado automáticamente</p>
+
+                    <div class="coupons-grid">
+                        <div class="coupon-card glass-card stagger-item" data-id="cafe" data-title="Tarde de Café y Postre">
+                            <div class="coupon-badge">SIN CADUCIDAD</div>
+                            <div class="coupon-icon">☕</div>
+                            <h4>Tarde de Café y Postre</h4>
+                            <p>Tú eliges el rincón y el antojo; yo pongo las pláticas eternas y los abrazos.</p>
+                            <button class="btn-coupon">Canjear Vale</button>
+                        </div>
+
+                        <div class="coupon-card glass-card stagger-item" data-id="pelis" data-title="Tarde de Pelis y Snacks">
+                            <div class="coupon-badge">PLAN RELAX</div>
+                            <div class="coupon-icon">🎬</div>
+                            <h4>Tarde de Pelis y Snacks</h4>
+                            <p>Maratón de tus películas o series favoritas, botana rica y cero prisas.</p>
+                            <button class="btn-coupon">Canjear Vale</button>
+                        </div>
+
+                        <div class="coupon-card glass-card stagger-item" data-id="antojo" data-title="Salida por un Antojo">
+                            <div class="coupon-badge">EXPRESS</div>
+                            <div class="coupon-icon">🌮</div>
+                            <h4>Salida por un Antojo</h4>
+                            <p>Válido cuando se te antoje salir a cenar algo rico o dar la vuelta juntos.</p>
+                            <button class="btn-coupon">Canjear Vale</button>
+                        </div>
+
+                        <div class="coupon-card glass-card stagger-item" data-id="apapacho" data-title="Tarde de Apapachos">
+                            <div class="coupon-badge">24/7</div>
+                            <div class="coupon-icon">🫂</div>
+                            <h4>Tarde de Apapachos</h4>
+                            <p>Desconectarnos de todo un rato, escuchar música y estar juntos tranquilos.</p>
+                            <button class="btn-coupon">Canjear Vale</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 5: SOBRE 3D FÍSICO Y CARTA -->
+            <section id="tab-carta" class="tab-panel">
+                <div class="section-container letter-section">
+                    <h3 class="section-title"><i class="fa-solid fa-envelope"></i> Una Carta Bajo el Árbol</h3>
+                    <p class="section-sub" id="letter-sub-hint">Toca el sello dorado para romper el lacre y sacar la carta</p>
+
+                    <div class="envelope-stage" id="envelope-stage">
+                        <div class="physical-envelope" id="physical-envelope">
+                            <div class="envelope-back"></div>
+                            <div class="envelope-sheet-preview">
+                                <span>Para mi Pequitas ✨</span>
+                            </div>
+                            <div class="envelope-pocket-left"></div>
+                            <div class="envelope-pocket-right"></div>
+                            <div class="envelope-pocket-bottom"></div>
+                            <div class="envelope-top-flap" id="envelope-top-flap"></div>
+
+                            <button class="wax-seal" id="open-letter-btn" aria-label="Abrir sobre">
+                                <span>A & J</span>
+                            </button>
+
+                            <div class="envelope-front-text">
+                                <p>Para: Atziri</p>
+                                <small>25 de Diciembre</small>
+                            </div>
+                        </div>
+
+                        <article class="letter-paper glass-card hidden" id="letter-paper">
+                            <div class="letter-header">
+                                <span>El Salto, Jalisco · Navidad</span>
+                                <span>25 / 12</span>
+                            </div>
+                            <div class="letter-body">
+                                <p>Mi amor, mi Pequitas,</p>
+                                <p>Quise regalarte este pedacito de nuestro mundo porque a veces siento que las palabras del día a día no alcanzan para decirte lo agradecido que estoy por tenerte en mi vida.</p>
+                                <p>Mirar nuestras fotos me confirma que mi lugar favorito siempre va a ser donde estés tú. Gracias por ser mi compañera, por apoyarme en cada meta, por tu paciencia y por iluminar mis días con esa sonrisa tuya.</p>
+                                <p>Que esta Navidad nos regale mucha paz, salud y miles de momentos más para seguir escribiendo nuestra historia. Te amo hoy y siempre.</p>
+                                <p class="signature">Tuyo siempre,<br><strong>Jony ❤️</strong></p>
+                            </div>
+                            <div class="letter-actions">
+                                <button class="btn-download-card" id="download-postcard-btn">
+                                    <i class="fa-solid fa-download"></i> Guardar Postal Navideña
+                                </button>
+                                <button class="btn-close-letter" id="close-letter-btn">
+                                    <i class="fa-solid fa-envelope"></i> Guardar en el sobre
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Reproductor Flotante Estilo Vinilo -->
+        <div class="music-player glass-card" id="music-player">
+            <div class="vinyl-wrapper" id="vinyl-disc">
+                <img src="assets/portada.jpg" alt="Portada" class="album-art" onerror="this.src='assets/3.jpeg'">
+                <div class="vinyl-center"></div>
+            </div>
+            <div class="song-info">
+                <div class="equalizer" id="equalizer">
+                    <span></span><span></span><span></span>
+                </div>
+                <div>
+                    <h4>Eres</h4>
+                    <p>Café Tacvba · Para Atziri</p>
+                </div>
+            </div>
+            <button id="play-pause-btn" class="control-btn" aria-label="Reproducir o pausar">
+                <i class="fa-solid fa-play"></i>
+            </button>
+            <audio id="bg-music" loop>
+                <source src="assets/eres.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </main>
+
+    <!-- Modal 1: Lightbox para ver fotos en grande -->
+    <div id="lightbox" class="modal hidden" onclick="closeLightbox()">
+        <div class="modal-content glass-card" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="lightbox-img-box">
+                <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+            </div>
+            <span class="lightbox-tag" id="lightbox-tag"></span>
+            <p class="lightbox-quote" id="lightbox-quote"></p>
+        </div>
+    </div>
+
+    <!-- Modal 2: Frasquito de Razones -->
+    <div id="jar-modal" class="modal hidden" onclick="closeJarModal()">
+        <div class="modal-content glass-card jar-modal-box" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeJarModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="jar-visual" id="jar-visual">🫙✨</div>
+            <span class="lightbox-tag" id="reason-number">RAZÓN #1</span>
+            <div class="paper-scroll">
+                <p id="reason-text">“Porque tu sonrisa tiene el poder de arreglar hasta mi día más cansado.”</p>
+            </div>
+            <button class="btn-primary btn-next-reason" id="next-reason-btn">
+                <i class="fa-solid fa-shuffle"></i> Sacar otro papelito
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas oculto para generar la Postal Descargable -->
+    <canvas id="postcard-canvas" width="1080" height="1350" class="hidden"></canvas>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
