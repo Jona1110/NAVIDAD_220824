@@ -1,5 +1,4 @@
 /* ================= CONFIGURACIÓN DE GOOGLE APPS SCRIPT ================= */
-// Pega aquí la URL de tu aplicación web de Google Apps Script (termina en /exec)
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzZIP68NEU_UOOxPwSLhcwVB6p4Vks82nREgiyUR38RvJO_JUHiG0trOW-B72w9Ek8YA/exec';
 
 /* ================= ARREGLO DE RECUERDOS CON FRASES NOSTÁLGICAS ================= */
@@ -99,7 +98,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initReasonJar();
     initPostcardDownload();
 
-    // Sincronizar datos desde Google Sheets al abrir
     await syncFromGoogleSheets();
 });
 
@@ -179,7 +177,7 @@ function initLayeredSnowAndSparkles() {
         }
     }, { passive: true });
 
-    const flakes = Array.from({ length: 95 }, (_, i) => ({
+    const flakes = Array.from({ length: 85 }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
         r: Math.random() * 3.2 + 1.2,
@@ -252,14 +250,14 @@ function initSnowglobe() {
         void snowglobe.offsetWidth;
         snowglobe.classList.add('shaking');
 
-        for (let i = 0; i < 38; i++) {
+        for (let i = 0; i < 36; i++) {
             const flake = document.createElement('div');
             flake.classList.add('mini-flake');
             const size = Math.random() * 5 + 2.5;
             flake.style.width = `${size}px`;
             flake.style.height = `${size}px`;
-            flake.style.left = `${Math.random() * 215 + 12}px`;
-            flake.style.top = `${Math.random() * 85 + 10}px`;
+            flake.style.left = `${Math.random() * 195 + 10}px`;
+            flake.style.top = `${Math.random() * 80 + 10}px`;
             flake.style.animationDuration = `${Math.random() * 1.4 + 1.4}s`;
             particlesContainer.appendChild(flake);
             setTimeout(() => flake.remove(), 2800);
@@ -399,7 +397,7 @@ function renderGallery() {
     });
 }
 
-/* ================= 7. ÁRBOL DE DESEOS (VACÍO Y CON GOOGLE SHEETS) ================= */
+/* ================= 7. ÁRBOL DE DESEOS ================= */
 function initWishTree() {
     const tier1 = document.getElementById('tree-tier-1');
     const tier2 = document.getElementById('tree-tier-2');
@@ -501,6 +499,7 @@ function initWishTree() {
 
         userWishes.push(newWish);
         input.value = '';
+        input.blur();
         renderWishTreeUI(userWishes.length - 1);
 
         const rect = form.getBoundingClientRect();
@@ -523,7 +522,7 @@ function initWishTree() {
     });
 }
 
-/* ================= 8. CUPONES INTERACTIVOS (CON GOOGLE SHEETS) ================= */
+/* ================= 8. CUPONES INTERACTIVOS ================= */
 function initCoupons() {
     redeemedCoupons = JSON.parse(localStorage.getItem('atziri_navidad_vales')) || [];
 
@@ -657,7 +656,12 @@ function closeJarModal() {
     document.getElementById('jar-modal').classList.add('hidden');
 }
 
-/* ================= 11. POSTAL NAVIDEÑA DESCARGABLE (CORREGIDA CON IMAGEN 3) ================= */
+/* ================= 11. POSTAL NAVIDEÑA DESCARGABLE (CON SOPORTE NATIVO IPHONE) ================= */
+function isIOSDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
 function initPostcardDownload() {
     const btn = document.getElementById('download-postcard-btn');
     btn.addEventListener('click', () => {
@@ -670,27 +674,23 @@ function initPostcardDownload() {
         const drawPostcard = (loadedImg) => {
             ctx.clearRect(0, 0, 1080, 1350);
 
-            // Fondo elegante medianoche
             const grad = ctx.createLinearGradient(0, 0, 0, 1350);
             grad.addColorStop(0, '#090e1d');
             grad.addColorStop(1, '#05070e');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 1080, 1350);
 
-            // Marco dorado doble
             ctx.strokeStyle = '#f5c36b';
             ctx.lineWidth = 4;
             ctx.strokeRect(48, 48, 984, 1254);
             ctx.lineWidth = 1.5;
             ctx.strokeRect(64, 64, 952, 1222);
 
-            // Encabezado
             ctx.fillStyle = '#f5c36b';
             ctx.font = '600 28px Montserrat, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('✨ FELIZ NAVIDAD, MI PEQUITAS ✨', 540, 145);
 
-            // Foto central (assets/3.jpeg) con encuadre centrado superior
             if (loadedImg && loadedImg.naturalWidth > 0) {
                 ctx.save();
                 ctx.beginPath();
@@ -715,7 +715,6 @@ function initPostcardDownload() {
                 ctx.stroke();
             }
 
-            // Frase y contador
             ctx.fillStyle = '#ffffff';
             ctx.font = 'italic 54px Georgia, serif';
             ctx.fillText('“Mi lugar favorito siempre eres tú.”', 540, 975);
@@ -732,7 +731,17 @@ function initPostcardDownload() {
             ctx.font = 'italic 44px Georgia, serif';
             ctx.fillText('Atziri & Jony ❤️', 540, 1225);
 
-            // Descarga mediante toBlob (compatible con iOS, Android y PC)
+            // En iPhone mostramos la vista previa directa para que pueda guardar en Fotos con un toque largo
+            try {
+                const dataUrl = canvas.toDataURL('image/png');
+                if (isIOSDevice()) {
+                    const previewImg = document.getElementById('postcard-preview-img');
+                    previewImg.src = dataUrl;
+                    document.getElementById('postcard-modal').classList.remove('hidden');
+                    return;
+                }
+            } catch (e) {}
+
             try {
                 canvas.toBlob((blob) => {
                     if (!blob) {
@@ -754,7 +763,6 @@ function initPostcardDownload() {
             }
         };
 
-        // Intentar usar la imagen ya precargada en la galería si existe en el DOM
         const existingThumb = document.querySelector('img[src="assets/3.jpeg"]');
         if (existingThumb && existingThumb.complete && existingThumb.naturalWidth > 0) {
             drawPostcard(existingThumb);
@@ -771,6 +779,10 @@ function initPostcardDownload() {
     });
 }
 
+function closePostcardModal() {
+    document.getElementById('postcard-modal').classList.add('hidden');
+}
+
 function fallbackDataUrlDownload(canvas) {
     try {
         const link = document.createElement('a');
@@ -779,7 +791,7 @@ function fallbackDataUrlDownload(canvas) {
         link.click();
         showToast('¡Postal descargada en tu galería! 📸✨');
     } catch (e) {
-        showToast('Abre la página desde Netlify o un servidor local (Live Server) para descargar la postal.');
+        showToast('Abre la página desde Netlify o un servidor local para descargar la postal.');
     }
 }
 
