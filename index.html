@@ -2,7 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#060913">
     <title>Feliz Navidad, Atziri ✨</title>
     <!-- Tipografías elegantes y modernas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +174,7 @@
                         </div>
 
                         <form class="custom-wish-form" id="custom-wish-form">
-                            <input type="text" id="custom-wish-input" placeholder="Escribe un deseo o plan para cumplir juntos..." maxlength="100" required>
+                            <input type="text" id="custom-wish-input" placeholder="Escribe un deseo o plan juntos..." maxlength="100" required>
                             <button type="submit" id="submit-wish-btn" aria-label="Colgar deseo">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
@@ -300,7 +303,7 @@
             <button id="play-pause-btn" class="control-btn" aria-label="Reproducir o pausar">
                 <i class="fa-solid fa-play"></i>
             </button>
-            <audio id="bg-music" loop>
+            <audio id="bg-music" loop playsinline>
                 <source src="assets/eres.mp3" type="audio/mpeg">
             </audio>
         </div>
@@ -309,7 +312,7 @@
     <!-- Modal 1: Lightbox para ver fotos en grande -->
     <div id="lightbox" class="modal hidden" onclick="closeLightbox()">
         <div class="modal-content glass-card" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+            <button class="close-modal" onclick="closeLightbox()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
             <div class="lightbox-img-box">
                 <img id="lightbox-img" src="" alt="Recuerdo ampliado">
             </div>
@@ -321,7 +324,7 @@
     <!-- Modal 2: Frasquito de Razones -->
     <div id="jar-modal" class="modal hidden" onclick="closeJarModal()">
         <div class="modal-content glass-card jar-modal-box" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeJarModal()"><i class="fa-solid fa-xmark"></i></button>
+            <button class="close-modal" onclick="closeJarModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
             <div class="jar-visual" id="jar-visual">🫙✨</div>
             <span class="lightbox-tag" id="reason-number">RAZÓN #1</span>
             <div class="paper-scroll">
@@ -330,6 +333,20 @@
             <button class="btn-primary btn-next-reason" id="next-reason-btn">
                 <i class="fa-solid fa-shuffle"></i> Sacar otro papelito
             </button>
+        </div>
+    </div>
+
+    <!-- Modal 3: Vista previa de Postal en iPhone (para guardar directo en Fotos) -->
+    <div id="postcard-modal" class="modal hidden" onclick="closePostcardModal()">
+        <div class="modal-content glass-card postcard-preview-box" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closePostcardModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <span class="lightbox-tag">POSTAL LISTA ✨</span>
+            <div class="postcard-img-wrap">
+                <img id="postcard-preview-img" src="" alt="Postal Navideña">
+            </div>
+            <p class="postcard-ios-tip">
+                <i class="fa-solid fa-hand-pointer"></i> En iPhone: mantén presionada la imagen y toca <strong>"Guardar en Fotos"</strong>
+            </p>
         </div>
     </div>
 
